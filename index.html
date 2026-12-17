@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Прототип Tracker</title>
+    <title>Tracker</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#211816">
     <style>
         :root {
             --color-bg: #211816;
@@ -41,6 +43,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            height: 100vh;
         }
 
         .container {
@@ -192,11 +195,11 @@
             .container {
                 padding: var(--spacing-sm);
             }
-            
+
             .greeting {
                 font-size: 28px;
             }
-            
+
             .program-info {
                 font-size: 14px;
             }
@@ -219,9 +222,7 @@
             </div>
             <button class="btn" id="start-btn">
                 <span>Начать</span>
-                <svg width="42" height="12" viewBox="0 0 42 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 6L40 0V12L0 6Z" fill="white"/>
-                </svg>
+                <img src="./assets/icons/arrow_btn.svg" alt="Начать" width="42" height="12">
             </button>
         </div>
 

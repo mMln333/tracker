@@ -1,10 +1,11 @@
 /* Основные стили проекта Tracker */
 
 :root {
-  --color-bg: #ffffff;
-  --color-text: #1a1a1a;
-  --color-primary: #007bff;
-  --color-secondary: #6c757d;
+  --color-bg: #211816;
+  --color-text: #ffffff;
+  --color-primary: #26a7d6;
+  --color-secondary: #3e3e58;
+  --color-gray: #9a9a9a;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
@@ -13,10 +14,12 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-xl: 32px;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-size-base: 16px;
   --font-size-sm: 14px;
   --font-size-lg: 18px;
+  --font-size-xl: 32px;
 }
 
 * {
@@ -30,6 +33,10 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
 
 header {
@@ -38,15 +45,18 @@ header {
 }
 
 main {
-  max-width: 1200px;
+  max-width: 480px;
   margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 section {
   margin-bottom: var(--spacing-lg);
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
-  background-color: #f8f9fa;
+  background-color: #322e2b;
 }
 
 h1, h2 {
@@ -60,7 +70,7 @@ h1 {
 h2 {
   font-size: var(--font-size-base);
   margin-top: 0;
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid #444;
   padding-bottom: var(--spacing-sm);
 }
 
@@ -69,11 +79,11 @@ h2 {
   body {
     padding: var(--spacing-sm);
   }
-  
+
   main {
     padding: 0;
   }
-  
+
   section {
     padding: var(--spacing-sm);
   }
