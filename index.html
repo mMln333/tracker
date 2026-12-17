@@ -57,7 +57,7 @@
             box-sizing: border-box;
         }
 
-        .header {
+        header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -109,7 +109,7 @@
             background-color: #1a75a0;
         }
 
-        .main-content {
+        main {
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -128,7 +128,7 @@
             gap: var(--spacing-md);
         }
 
-        .bottom-sheet {
+        footer {
             background-color: #322e2b;
             padding: var(--spacing-md);
             border-top-left-radius: var(--radius-xl);
@@ -140,7 +140,7 @@
             margin-top: auto;
         }
 
-        .bottom-sheet::before {
+        footer::before {
             content: '';
             position: absolute;
             top: 13px;
@@ -227,12 +227,12 @@
 </head>
 <body>
     <div class="container">
-        <div class="header">
+        <header>
             <img src="./assets/icons/Burger.svg" alt="Меню" width="24" height="24">
             <img src="./assets/icons/info.svg" alt="О программе" width="24" height="24">
-        </div>
+        </header>
 
-        <div class="main-content">
+        <main>
             <div class="hero-block">
                 <div class="date-display" id="current-date">17 декабря 2026</div>
                 <div class="greeting">
@@ -240,7 +240,7 @@
                     <p>Татьяна!</p>
                 </div>
             </div>
-            
+
             <div class="subline-block">
                 <div class="program-info">
                     Сегодня по плану день А. Готовы начать тренировку?
@@ -250,22 +250,22 @@
                     <img src="./assets/icons/arrow_btn.svg" alt="Начать" width="42" height="12">
                 </button>
             </div>
-        </div>
-
-        <div class="bottom-sheet">
-            <div class="bottom-sheet-content">
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-                <div class="bottom-item"></div>
-            </div>
-        </div>
+        </main>
     </div>
+
+    <footer>
+        <div class="bottom-sheet-content">
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+            <div class="bottom-item"></div>
+        </div>
+    </footer>
 
     <script>
         // Отображение текущей даты
