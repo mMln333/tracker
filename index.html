@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header>
+        <h1>Трекер тренировок</h1>
+    </header>
+    
+    <main>
+        <section class="exercise-log">
+            <h2>Журнал упражнений</h2>
+            <!-- Здесь будет форма для добавления упражнений -->
+        </section>
+        
+        <section class="progress-view">
+            <h2>Прогресс</h2>
+            <!-- Здесь будет отображение прогресса -->
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Tracker</p>
+    </footer>
+    
+    <script src="scripts/app.js"></script>
+    <script>
+        // Регистрация service worker для PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => console.log('SW registered: ', registration))
+                    .catch(error => console.log('SW registration failed: ', error));
+            });
+        }
+    </script>
+</body>
+</html>
