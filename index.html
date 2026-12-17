@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tracker</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="manifest" href="manifest.json">
@@ -47,12 +47,14 @@
         }
 
         .container {
-            max-width: 480px;
+            max-width: 100%;
+            width: 100%;
             margin: 0 auto;
             padding: var(--spacing-md);
             flex: 1;
             display: flex;
             flex-direction: column;
+            box-sizing: border-box;
         }
 
         .header {
@@ -194,6 +196,7 @@
         @media (max-width: 375px) {
             .container {
                 padding: var(--spacing-sm);
+                box-sizing: border-box;
             }
 
             .greeting {
