@@ -175,15 +175,15 @@
 
         .stats_single {
             flex: 1;
-            aspect-ratio: 1; /* делает блок квадратным */
-            border-radius: 16px;
+            height: 146px;
+            border-radius: 8px;
             background: #3E3E58;
         }
 
         .stats_combined {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 16px;
             flex: 1; /* растягивает колонку на половину ширины */
         }
 
@@ -241,6 +241,7 @@
             <div class="handle"></div>
         </div>
         <div class="bottom-sheet-content">
+
             <div class="stats_row">
                 <div class="stats_single"></div>
                 <div class="stats_combined">
@@ -249,6 +250,16 @@
                     <div class="stats_single"></div>
                 </div>
             </div>
+
+            <div class="stats_row">
+                <div class="stats_combined">
+                    <div class="stats_single"></div>
+                    <div class="stats_single"></div>
+                    <div class="stats_single"></div>
+                </div>
+                <div class="stats_single"></div>
+            </div>
+
         </div>
     </section>
 
