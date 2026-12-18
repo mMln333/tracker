@@ -129,9 +129,9 @@
             gap: var(--spacing-md);
         }
 
-        footer {
+        .stats {
             background-color: #322e2b;
-            padding: var(--spacing-md);
+            padding: 0;
             border-top-left-radius: var(--radius-xl);
             border-top-right-radius: var(--radius-xl);
             width: 100%;
@@ -139,75 +139,57 @@
             border-top: none;
             position: relative;
             margin-top: auto;
+            max-width: 720px;
+            margin: 0 auto;
         }
 
-        footer::before {
-            content: '';
-            position: absolute;
-            top: 13px;
-            left: 174px;
+        .handle_container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 16px;
+            height: 42px;
+        }
+
+        .handle {
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
             width: 42px;
             height: 4px;
-            background-color: #d9d9d9;
-            border-radius: 16px;
         }
 
         .bottom-sheet-content {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
+            padding: 0 16px;
+        }
+
+        .stats_row {
+            display: flex;
+            flex-direction: row; /* было column — это главная причина */
             gap: var(--spacing-md);
+            width: 100%;
+            max-width: 720px;
         }
 
-        .bottom-item {
-            background-color: var(--color-secondary);
-            border-radius: var(--radius-md);
+        .stats_single {
             flex: 1;
+            aspect-ratio: 1; /* делает блок квадратным */
+            border-radius: 16px;
+            background: #3E3E58;
         }
 
-        .bottom-item:nth-child(1) {
-            width: 175px;
-            height: 146px;
+        .stats_combined {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1; /* растягивает колонку на половину ширины */
         }
 
-        .bottom-item:nth-child(2) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(3) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(4) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(5) {
-            width: 175px;
-            height: 146px;
-        }
-
-        .bottom-item:nth-child(6) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(7) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(8) {
-            width: 174px;
-            height: 42px;
-        }
-
-        .bottom-item:nth-child(9) {
-            width: 175px;
-            height: 146px;
-        }
+        .stats_combined .stats_single {
+            flex: 1; /* три блока делят высоту поровну */
+            aspect-ratio: auto; /* отменяем квадратность для маленьких блоков */
 
         /* Адаптивность */
         @media (max-width: 375px) {
@@ -254,19 +236,21 @@
         </main>
     </div>
 
-    <footer>
-        <div class="bottom-sheet-content">
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
-            <div class="bottom-item"></div>
+    <section class="stats">
+        <div class="handle_container">
+            <div class="handle"></div>
         </div>
-    </footer>
+        <div class="bottom-sheet-content">
+            <div class="stats_row">
+                <div class="stats_single"></div>
+                <div class="stats_combined">
+                    <div class="stats_single"></div>
+                    <div class="stats_single"></div>
+                    <div class="stats_single"></div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script>
         // Отображение текущей даты
