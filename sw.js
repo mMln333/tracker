@@ -1,52 +1,27 @@
-// Service Worker для PWA Tracker
+const CACHE = 'ht-cache-v1';
+const CORE = ['./', './index.html', './styles/main.css', './scripts/app.js', './manifest.json'];
 
-const CACHE_NAME = 'tracker-v1';
-const urlsToCache = [
-  '/',
-  '/index.html',
-  '/styles/main.css',
-  '/scripts/app.js',
-  '/manifest.json'
-];
-
-self.addEventListener('install', (event) => {
-  // Установка service worker
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('Открытие кэша');
-        return cache.addAll(urlsToCache);
-      })
-  );
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('fetch', (event) => {
-  // Обработка запросов
-  event.respondWith(
-    caches.match(event.request)
-      .then((response) => {
-        // Возврат из кэша, если есть
-        if (response) {
-          return response;
-        }
-        // Иначе делаем сетевой запрос
-        return fetch(event.request);
-      })
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-
-self.addEventListener('activate', (event) => {
-  // Активация нового service worker
-  const cacheWhitelist = [CACHE_NAME];
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (!cacheWhitelist.includes(cacheName)) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).catch(() => caches.match('./index.html')));
+    return;
+  }
+  e.respondWith(
+    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+      if (res.ok && new URL(e.request.url).origin === location.origin) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
+      return res;
+    }))
   );
 });

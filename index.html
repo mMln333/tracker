@@ -1,281 +1,183 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tracker</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#211816">
-    <style>
-        :root {
-            --color-bg: #211816;
-            --color-text: #ffffff;
-            --color-primary: #26a7d6;
-            --color-secondary: #3e3e58;
-            --color-gray: #9a9a9a;
-            --spacing-xs: 4px;
-            --spacing-sm: 8px;
-            --spacing-md: 16px;
-            --spacing-lg: 24px;
-            --spacing-xl: 32px;
-            --radius-sm: 4px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
-            --radius-xl: 32px;
-            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --font-size-base: 16px;
-            --font-size-sm: 14px;
-            --font-size-lg: 18px;
-            --font-size-xl: 32px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background-color: var(--color-bg);
-            color: var(--color-text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-
-        .container {
-            max-width: 720px;
-            width: 100%;
-            margin: 0 auto;
-            padding: var(--spacing-md);
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            box-sizing: border-box;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .date-display {
-            font-size: var(--font-size-base);
-            color: var(--color-gray);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .greeting {
-            font-size: var(--font-size-xl);
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        .program-info {
-            font-size: var(--font-size-base);
-            font-weight: 500;
-            margin: 0;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 18px 24px;
-            border: none;
-            border-radius: var(--radius-xl);
-            font-family: var(--font-family);
-            font-size: var(--font-size-base);
-            font-weight: 700;
-            text-align: center;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            background-color: var(--color-primary);
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 260px;
-        }
-
-        .btn:hover {
-            background-color: #1e8bc3;
-        }
-
-        .btn:active {
-            background-color: #1a75a0;
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-lg);
-        }
-
-        .hero-block {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-sm);
-        }
-
-        .subline-block {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        .stats {
-            background-color: #322e2b;
-            padding: 0;
-            border-top-left-radius: var(--radius-xl);
-            border-top-right-radius: var(--radius-xl);
-            width: 100%;
-            border: 1px solid #444;
-            border-top: none;
-            position: relative;
-            margin-top: auto;
-            max-width: 720px;
-            margin: 0 auto;
-        }
-
-        .handle_container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 16px;
-            height: 42px;
-        }
-
-        .handle {
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 8px;
-            width: 42px;
-            height: 4px;
-        }
-
-        .bottom-sheet-content {
-            display: flex;
-            justify-content: center;
-            padding: 0 16px;
-        }
-
-        .stats_row {
-            display: flex;
-            flex-direction: row; /* было column — это главная причина */
-            gap: var(--spacing-md);
-            width: 100%;
-            max-width: 720px;
-        }
-
-        .stats_single {
-            flex: 1;
-            height: 146px;
-            border-radius: 8px;
-            background: #3E3E58;
-        }
-
-        .stats_combined {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            flex: 1; /* растягивает колонку на половину ширины */
-        }
-
-        .stats_combined .stats_single {
-            flex: 1; /* три блока делят высоту поровну */
-            aspect-ratio: auto; /* отменяем квадратность для маленьких блоков */
-
-        /* Адаптивность */
-        @media (max-width: 375px) {
-            .container {
-                padding: var(--spacing-sm);
-                box-sizing: border-box;
-            }
-
-            .greeting {
-                font-size: 28px;
-            }
-
-            .program-info {
-                font-size: 14px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F12">
+  <title>Трекер домашних тренировок А/Б</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <img src="./assets/icons/Burger.svg" alt="Меню" width="24" height="24">
-            <img src="./assets/icons/info.svg" alt="О программе" width="24" height="24">
-        </header>
+<div id="app">
 
-        <main>
-            <div class="hero-block">
-                <div class="date-display" id="current-date">17 декабря 2026</div>
-                <div class="greeting">
-                    <p>Добрый вечер,</p>
-                    <p>Татьяна!</p>
-                </div>
-            </div>
+  <!-- ================= ONBOARDING 1: описание программы ================= -->
+  <section class="screen" id="onb1">
+    <!-- IMAGE: обложка онбординга, assets/img/onboarding.jpg, cover -->
+    <div class="image-slot onb-cover" data-note="Место под изображение: обложка программы (assets/img/onboarding.jpg)"></div>
+    <div class="onb-body">
+      <h1>Домашние тренировки А/Б</h1>
+      <p class="lead">6 упражнений в день на все группы мышц. Гантели + собственный вес, 40–50 минут, без зала.</p>
+      <ul class="facts">
+        <li><b>Для кого.</b> Для тех, кто тренируется дома: минимум оборудования, понятная техника, прогрессия нагрузок.</li>
+        <li><b>Зачем.</b> Дни А и Б чередуются и дают мышцам восстановление фулбоди-программой без «дней рук» и «дней ног».</li>
+        <li><b>Доказательная база.</b> По этой программе я сбросил 10 кг за 3 месяца — без зала и без кардио-марафонов.</li>
+      </ul>
+      <button class="btn btn-primary btn-block" id="onb1-next">Далее</button>
+    </div>
+  </section>
 
-            <div class="subline-block">
-                <div class="program-info">
-                    Сегодня по плану день А. Готовы начать тренировку?
-                </div>
-                <button class="btn" id="start-btn">
-                    <span>Начать</span>
-                    <img src="./assets/icons/arrow_btn.svg" alt="Начать" width="42" height="12">
-                </button>
-            </div>
-        </main>
+  <!-- ================= ONBOARDING 2: данные пользователя ================= -->
+  <section class="screen hidden" id="onb2">
+    <div class="onb-body">
+      <h1>Пара вопросов</h1>
+      <p class="lead">Данные хранятся только на этом устройстве.</p>
+      <div class="field">
+        <label class="label" for="f-name">Имя</label>
+        <input class="input" id="f-name" type="text" placeholder="Как к тебе обращаться?" autocomplete="given-name">
+        <p class="help is-err hidden" id="f-name-err">Введите имя</p>
+      </div>
+      <div class="field">
+        <span class="label">Пол</span>
+        <div class="seg" id="f-gender">
+          <button type="button" class="seg-btn is-active" data-g="m">Мужской</button>
+          <button type="button" class="seg-btn" data-g="f">Женский</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="f-age">Возраст (не обязательно)</label>
+        <input class="input" id="f-age" type="number" inputmode="numeric" placeholder="Например, 39" min="10" max="99">
+      </div>
+      <div class="field">
+        <label class="label" for="f-weight">Текущий вес, кг</label>
+        <input class="input" id="f-weight" type="number" inputmode="decimal" step="0.1" placeholder="Например, 78.5">
+        <p class="help is-err hidden" id="f-weight-err">Введите вес</p>
+      </div>
+      <button class="btn btn-primary btn-block" id="f-submit">Начать тренировки</button>
+    </div>
+  </section>
+
+  <!-- ================= ЭКРАНЫ С TAB BAR ================= -->
+  <section class="screen hidden" id="tabs">
+
+    <!-- 2.1 Главная -->
+    <div class="tab-content" id="tab-home">
+      <!-- IMAGE: фоновое изображение главной, assets/img/home-bg.jpg, cover, затемнение -->
+      <div class="image-slot home-bg" data-note="Место под изображение: фон главной (assets/img/home-bg.jpg)"></div>
+      <div class="date-chip" id="home-date"></div>
+      <div class="home-body">
+        <h1 id="home-greet"></h1>
+        <p id="home-text"></p>
+        <div class="home-actions" id="home-actions"></div>
+      </div>
     </div>
 
-    <section class="stats">
-        <div class="handle_container">
-            <div class="handle"></div>
-        </div>
-        <div class="bottom-sheet-content">
+    <!-- 2.2 Прогресс -->
+    <div class="tab-content hidden" id="tab-progress">
+      <h1 class="page-title">Прогресс</h1>
+      <div class="seg" id="prog-seg">
+        <button class="seg-btn is-active" data-day="A">День А</button>
+        <button class="seg-btn" data-day="B">День Б</button>
+      </div>
+      <p class="note">Данные хранятся за последние 4 месяца.</p>
+      <div class="stack" id="prog-cards"></div>
+    </div>
 
-            <div class="stats_row">
-                <div class="stats_single"></div>
-                <div class="stats_combined">
-                    <div class="stats_single"></div>
-                    <div class="stats_single"></div>
-                    <div class="stats_single"></div>
-                </div>
-            </div>
+    <!-- 2.3 История -->
+    <div class="tab-content hidden" id="tab-history">
+      <h1 class="page-title">История</h1>
+      <div class="stack" id="history-list"></div>
+    </div>
 
-            <div class="stats_row">
-                <div class="stats_combined">
-                    <div class="stats_single"></div>
-                    <div class="stats_single"></div>
-                    <div class="stats_single"></div>
-                </div>
-                <div class="stats_single"></div>
-            </div>
+    <!-- 2.4 Инфо -->
+    <div class="tab-content hidden" id="tab-info">
+      <h1 class="page-title">О программе</h1>
+      <div class="card text-card">
+        <p><b>6 упражнений в день на все группы мышц.</b> Гантели + собственный вес, 40–50 минут, без зала.</p>
+        <p><b>Для кого.</b> Для тех, кто тренируется дома: минимум оборудования, понятная техника, прогрессия нагрузок.</p>
+        <p><b>Зачем.</b> Дни А и Б чередуются и дают мышцам восстановление фулбоди-программой без «дней рук» и «дней ног».</p>
+        <p><b>Доказательная база.</b> По этой программе я сбросил 10 кг за 3 месяца — без зала и без кардио-марафонов.</p>
+      </div>
+      <!-- Сюда позже подключится Яндекс.Форма анонимного фидбека: заменить href на URL формы -->
+      <a class="btn btn-primary btn-block" href="#" id="feedback-link">Оставить анонимный фидбек</a>
+      <!-- Заменить href на страницу/файл политики конфиденциальности -->
+      <a class="link" href="#">Политика конфиденциальности</a>
+    </div>
 
-        </div>
-    </section>
+    <nav class="tabbar" id="tabbar">
+      <button class="tab is-active" data-tab="home">
+        <img src="./assets/icons/icon-home-a.svg" alt="" class="tab-ic tab-ic-a">
+        <img src="./assets/icons/icon-home.svg" alt="" class="tab-ic tab-ic-n">
+        <span>Главная</span>
+      </button>
+      <button class="tab" data-tab="progress">
+        <img src="./assets/icons/icon-progress-a.svg" alt="" class="tab-ic tab-ic-a">
+        <img src="./assets/icons/icon-progress.svg" alt="" class="tab-ic tab-ic-n">
+        <span>Прогресс</span>
+      </button>
+      <button class="tab" data-tab="history">
+        <img src="./assets/icons/icon-history-a.svg" alt="" class="tab-ic tab-ic-a">
+        <img src="./assets/icons/icon-history.svg" alt="" class="tab-ic tab-ic-n">
+        <span>История</span>
+      </button>
+      <button class="tab" data-tab="info">
+        <img src="./assets/icons/icon-info-a.svg" alt="" class="tab-ic tab-ic-a">
+        <img src="./assets/icons/icon-info.svg" alt="" class="tab-ic tab-ic-n">
+        <span>Инфо</span>
+      </button>
+    </nav>
+  </section>
 
-    <script>
-        // Отображение текущей даты
-        document.addEventListener('DOMContentLoaded', function() {
-            const now = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const dateString = now.toLocaleDateString('ru-RU', options);
-            document.getElementById('current-date').textContent = dateString;
+  <!-- ================= ЭКРАНЫ ТРЕНИРОВКИ ================= -->
+  <section class="screen hidden" id="workout">
+    <div class="tl" id="timeline"></div>
+    <div class="w-toprow">
+      <button class="icon-btn" id="btn-close-w" aria-label="Пауза">
+        <!-- INLINE SVG: крестик -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-guide" aria-label="Учебник">
+        <img src="./assets/icons/icon-book.svg" alt="">
+      </button>
+    </div>
+    <div id="workout-view"></div>
+  </section>
 
-            // Обработчик кнопки
-            document.getElementById('start-btn').addEventListener('click', function() {
-                alert('Переход к следующему экрану');
-            });
-        });
-    </script>
+  <!-- ================= ШТОРКИ ================= -->
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheets-zone">
+    <div class="zone">
+      <!-- крестик: продолжить позже / завершить -->
+      <div class="sheet sheet-bottom" id="sheet-close">
+        <h3>Прервать тренировку?</h3>
+        <p class="sub">Можно будет продолжить позже с главной</p>
+        <button class="btn btn-primary" id="sc-finish">Завершить тренировку</button>
+        <button class="btn btn-ghost" id="sc-later">Продолжить позже</button>
+      </div>
+      <!-- пропуск -->
+      <div class="sheet sheet-bottom" id="sheet-skip">
+        <h3>Пропустить?</h3>
+        <p class="sub">Пропущенные подходы не попадут в статистику</p>
+        <button class="btn btn-ghost" id="ss-set">Пропустить подход</button>
+        <button class="btn btn-ghost btn-err" id="ss-ex">Пропустить упражнение</button>
+      </div>
+      <!-- замена упражнения -->
+      <div class="sheet sheet-bottom" id="sheet-alt">
+        <h3>Замена упражнения</h3>
+        <p class="sub">Аналог без гантелей</p>
+        <div id="alt-list"></div>
+      </div>
+      <!-- учебник: шторка справа -->
+      <div class="sheet sheet-right" id="sheet-guide">
+        <div id="guide-body"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="./scripts/app.js"></script>
 </body>
 </html>
