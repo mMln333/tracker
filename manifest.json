@@ -1,13 +1,1 @@
-{
-  "name": "Трекер домашних тренировок А/Б",
-  "short_name": "Трекер",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0B0F12",
-  "theme_color": "#0B0F12",
-  "icons": [
-    { "src": "./assets/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "./assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
-}
+{"name":"Программа тренировок А/Б","short_name":"Программа","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0f10","theme_color":"#0b0f10","icons":[{"src":"./assets/app-192.png","sizes":"192x192","type":"image/png"},{"src":"./assets/app-512.png","sizes":"512x512","type":"image/png"}]}
